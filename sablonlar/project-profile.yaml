@@ -1,0 +1,56 @@
+# docs/project-profile.yaml — ENG ve GOLIVE tarafından okunur. Tüm alanlar doldurulur; boş alan bırakılmaz.
+project:
+  name: ornek-proje
+  description: "Tek cümleyle ne yaptığı"
+  owner: "Ad Soyad"
+  risk_tier: pilot                     # demo | pilot | production (0.13) — P0 istisnalarının sınırını belirler
+  team_size: 2                         # 0.15 küçük ekip karşılıkları bu sayıya göre seçilir
+  versioning: calver                   # semver | calver (DOC-05, GOLIVE GL-PRE-03)
+  tenants_live: 1                      # canlıdaki kiracı sayısı (TEN-03 önceliği buna bağlı)
+  business_timezone: Europe/Istanbul   # "bugün" hesabı (API-06)
+  locales: [tr-TR]                     # metin kuralları (API-07)
+stack:
+  backend: python-fastapi              # python-fastapi | java-spring | node-ts | other
+  frontend: react-ts                   # react-ts | none | other
+  database: postgresql                 # postgresql | mysql | none
+  orm: sqlalchemy                      # sqlalchemy | jpa-hibernate | prisma | drizzle | other
+  migrations: alembic                  # alembic | flyway | liquibase | prisma-migrate
+  cache: redis                         # redis | none
+  queue: none                          # celery | arq | rabbitmq | sqs | db-outbox | none
+  search: none                         # elasticsearch | opensearch | none
+  runtime: docker                      # docker | k8s | paas | serverless | vm
+auth:
+  user_login: true
+  local_password: true
+  mfa: email_otp                       # email_otp | totp | webauthn | none
+  sso: none                            # none | google | microsoft | oidc
+  token_transport: cookie              # cookie | bearer-memory | bearer-localstorage
+roles: [admin, rep]                    # bilinen roller; görünürlük fonksiyonu yalnız bunları tanır (AUTHZ-03)
+features:
+  multi_tenant: false
+  handles_pii: true
+  file_uploads: false
+  import_export: false
+  bulk_import: false
+  background_jobs: false
+  outbound_email: true
+  sms: false
+  third_party_apis: false
+  inbound_webhooks: false
+  outbound_webhooks: false
+  payments: false
+  llm_usage: false
+  public_internet: true
+  public_api: false
+  mobile_app: false
+  pwa: false
+commands:                              # 0.7/10: burada listelenen komutlar uzun sürse de onay istemez
+  test: "uv run pytest -q -n auto"
+  lint: "uv run ruff check . && uv run ruff format --check ."
+  typecheck: "uv run mypy app"
+  e2e: "npx playwright test"
+paths:
+  checklist: docs/production-checklist.md
+  adr_dir: docs/adr
+  operations: docs/operations.md
+  glossary: docs/glossary.md

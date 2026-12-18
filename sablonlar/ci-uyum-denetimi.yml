@@ -1,0 +1,12 @@
+# GitHub Actions adımı: uyum listesini ENG 2.1 kurallarına göre denetler.
+# Mevcut CI iş akışınıza bir job olarak ekleyin ve toplayıcı zorunlu kontrolün (ör. ci-ok) needs listesine koyun.
+# KATMAN değeri docs/project-profile.yaml içindeki project.risk_tier ile aynı olmalıdır.
+  uyum-denetimi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4   # kendi CI'ınızda commit SHA ile sabitleyin (ENG CI-04)
+      - name: Uyum listesi denetimi
+        env:
+          KATMAN: pilot
+        run: python3 docs/standartlar/araclar/checklist_denetle.py docs/production-checklist.md --katman "$KATMAN"
