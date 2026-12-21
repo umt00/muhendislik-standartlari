@@ -1,7 +1,25 @@
 # Mühendislik Standartları
 
+[![Testler](https://github.com/umt00/muhendislik-standartlari/actions/workflows/test.yml/badge.svg)](https://github.com/umt00/muhendislik-standartlari/actions/workflows/test.yml)
+![Sürüm](https://img.shields.io/badge/ENG%20%2F%20GOLIVE-2.1.0-blue)
+![Lisans](https://img.shields.io/badge/lisans-MIT-green)
+
 Projeden bağımsız iki yönerge, ajanlar için kısa bir kart ve bu kuralları otomatik denetleyen bir araç.
 İnsan mühendisler ve AI ajanları (Claude Code, Codex vb.) için yazıldı.
+
+## Neden var?
+
+Yapay zekâ kodlama ajanları hızlıdır ama adım atlar: testi yazmadan "bitti" der, güvenlik kontrolünü
+unutur, canlıya çıkışta yedeği almadan migration çalıştırır. Bu repo, bir projeyi baştan sona
+**aynı kurallarla** inşa etmek ve canlıya almak için yazıldı:
+
+- **Mühendislik Yönergesi (ENG):** 23 bölüm. Her madde aynı kalıptadır: *Kural · Neden · Doğrula · Tuzaklar*.
+- **Canlıya Alma Yönergesi (GOLIVE):** sürüm öncesi, geçiş anı ve geçiş sonrası için adım adım runbook.
+- **Ajan kartı:** iki belge birlikte ~33.000 kelime, tek bağlama sığmaz. Ajan her görevde 1–2 sayfalık kartı okur, kart onu doğru bölüme yönlendirir.
+- **Denetim aracı:** uyum listesini kurallara göre denetler, CI'da çalışır. Belge okunur ama zorlamaz; zorlayan CI'dır.
+
+Kurallar gerçek bir CRM projesinin canlıya hazırlığında uygulandı. Orada bulunan hatalar ilgili maddelerin
+"Tuzaklar" alanlarına işlendi.
 
 | Dosya | Ne işe yarar | Kim, ne zaman okur |
 |---|---|---|
@@ -48,3 +66,7 @@ Tablo başlıklarını esnek okur: `ID` ya da `Madde`, `Öncelik` ya da `Ö`, `D
 - Her projenin sonunda öğrenilen tuzaklar ilgili maddenin "Tuzaklar" alanına işlenir (ENG PROC-05).
 - Değişiklik geçmişi [`CHANGELOG.md`](CHANGELOG.md) dosyasında.
 - Bu repoyu kullanan bir proje kendi kopyasını **değiştirmez**. Projeye özel sapmalar o projede ADR ile kaydedilir.
+
+## Lisans
+
+[MIT](LICENSE). Kopyalayıp kendi projelerinize uyarlayabilirsiniz.

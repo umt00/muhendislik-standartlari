@@ -1,0 +1,21 @@
+name: Testler
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  arac:
+    name: Denetim aracı testleri
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Birim testleri
+        run: python3 -m unittest discover -s araclar -v
+      - name: Şablon uyum listesi biçim denetimi
+        run: python3 araclar/checklist_denetle.py sablonlar/production-checklist.md --katman demo
